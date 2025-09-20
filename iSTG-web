@@ -1,0 +1,77 @@
+import React, { useEffect, useState, useRef } from "react";
+);
+}
+
+
+function LoginModal({ onClose, onLogin }) {
+const [name, setName] = useState("");
+return (
+<Modal title="Log in (anonymous)" onClose={onClose}>
+<p className="text-sm mb-3">Pick a display name — you'll remain anonymous to others unless you choose otherwise.</p>
+<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nickname (optional)" className="w-full p-2 rounded-lg bg-white/6 mb-3" />
+<div className="flex justify-end gap-2">
+<button onClick={() => { onLogin(name || "Anon"); }} className="px-4 py-2 bg-amber-300 text-purple-900 rounded-2xl">Log in</button>
+</div>
+</Modal>
+);
+}
+
+
+function SignupModal({ onClose, onSignup }) {
+const [name, setName] = useState("");
+return (
+<Modal title="Sign up (anonymous)" onClose={onClose}>
+<p className="text-sm mb-3">Create an anonymous handle. For production, collect and verify only what you need, and store securely.</p>
+<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nickname (optional)" className="w-full p-2 rounded-lg bg-white/6 mb-3" />
+<div className="flex justify-end gap-2">
+<button onClick={() => { onSignup(name || "Anon"); }} className="px-4 py-2 bg-emerald-400 text-purple-900 rounded-2xl">Sign up</button>
+</div>
+</Modal>
+);
+}
+
+
+function SettingsModal({ onClose }) {
+const [safetyOn, setSafetyOn] = useState(true);
+return (
+<Modal title="Settings" onClose={onClose}>
+<div className="space-y-3">
+<div className="flex items-center justify-between">
+<div>
+<div className="font-semibold">Safety filters</div>
+<div className="text-sm text-white/70">Enable client-side content filters (prototype only).</div>
+</div>
+<input type="checkbox" checked={safetyOn} onChange={() => setSafetyOn(!safetyOn)} className="w-5 h-5" />
+</div>
+
+
+<div className="text-sm text-white/60">Important: client-side safety is useful for demos but not enough. In production, you must implement:
+<ul className="list-disc ml-5 mt-2">
+<li>Server-side content moderation pipelines</li>
+<li>Human review & appeals</li>
+<li>Rate-limiting, abuse detection, captcha</li>
+<li>Privacy-preserving logs for safety teams</li>
+</ul>
+</div>
+
+
+<div className="flex justify-end">
+<button onClick={onClose} className="px-4 py-2 bg-white/5 rounded-2xl">Done</button>
+</div>
+</div>
+</Modal>
+);
+}
+
+
+/* ---------------------- Utilities ---------------------- */
+function timeAgo(ts) {
+const s = Math.floor((Date.now() - ts) / 1000);
+if (s < 60) return `${s}s`;
+const m = Math.floor(s / 60);
+if (m < 60) return `${m}m`;
+const h = Math.floor(m / 60);
+if (h < 24) return `${h}h`;
+const d = Math.floor(h / 24);
+return `${d}d`;
+}
